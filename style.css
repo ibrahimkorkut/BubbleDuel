@@ -1,0 +1,558 @@
+/* Basic Game Styles */
+:root {
+    --p1-color: #FF6B6B;
+    --p2-color: #4ECDC4;
+    --bg-color: #2F3542;
+    --text-color: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    /* Cooler, vibrant dark/neon animated gradient */
+    background: linear-gradient(-45deg, #1A0B2E, #2E004B, #0F52BA, #1E90FF);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-color);
+    text-align: center;
+    overflow: hidden;
+    /* prevents scrollbars since bubbles fall */
+    width: 100vw;
+    height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Screens System */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+    z-index: -10;
+}
+
+/* Typography */
+h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 3px 3px 0 #FF4500, 6px 6px 15px rgba(0, 0, 0, 0.4);
+    color: #FFD700;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #FFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: #FFF;
+}
+
+/* Inputs */
+.input-container {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+.player-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.player-input label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: #FFD700;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+input {
+    padding: 1rem 1.5rem;
+    font-size: 1.5rem;
+    border-radius: 30px;
+    border: 4px solid #FFF;
+    outline: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+input:focus {
+    transform: scale(1.05);
+    border-color: #FFD700;
+}
+
+/* Base Buttons */
+.action-btn {
+    padding: 1rem 3rem;
+    font-size: 2.5rem;
+    border-radius: 50px;
+    border: none;
+    background: #FF69B4;
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #C71585, 0 15px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.action-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0 0 #C71585, 0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+.action-btn:disabled {
+    background: #A9A9A9;
+    box-shadow: 0 8px 0 #696969;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Avatar Selection */
+.avatar-selection-layout {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.player-avatar-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 5px solid transparent;
+}
+
+.p1-border {
+    border-color: var(--p1-color);
+    background: rgba(255, 107, 107, 0.2);
+}
+
+.p2-border {
+    border-color: var(--p2-color);
+    background: rgba(78, 205, 196, 0.2);
+}
+
+.avatar-options {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.avatar-btn {
+    font-size: 3.5rem;
+    background: white;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-btn:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.avatar-btn.selected {
+    border-color: #FFD700;
+    background: #FFFACD;
+    transform: scale(1.2);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+}
+
+/* Main Game HUD */
+#screen-game {
+    justify-content: flex-start;
+}
+
+#game-header {
+    height: 140px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+}
+
+.p1-color .name {
+    color: var(--p1-color);
+}
+
+.p2-color .name {
+    color: var(--p2-color);
+}
+
+.avatar-display {
+    font-size: 4rem;
+    background: white;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    border: 4px solid #FFF;
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.text-right {
+    align-items: flex-end;
+}
+
+.name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.score {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    background: #FFF;
+    color: #333;
+    padding: 0 1.5rem;
+    border-radius: 15px;
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;
+}
+
+.combo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: #FFD700;
+    text-shadow: 1px 1px 2px #000;
+    height: 20px;
+    margin-top: 5px;
+}
+
+.center-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#round-indicator {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #FFF;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#math-question {
+    font-size: 4rem;
+    font-family: 'Fredoka One', cursive;
+    background: linear-gradient(#FFD700, #FFA500);
+    color: #8B0000;
+    padding: 0.5rem 3rem;
+    border-radius: 30px;
+    box-shadow: 0 8px 0 #D2691E, inset 0 2px 10px rgba(255, 255, 255, 0.8);
+    min-width: 250px;
+    text-shadow: 1px 1px 0 #FFF;
+}
+
+/* Game Lines */
+#game-area {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.game-zone {
+    flex: 1;
+    position: relative;
+    border-right: 4px dashed rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+#p2-zone {
+    border-right: none;
+}
+
+/* Bubbles */
+.bubble {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    /* Gradient to look like a shiny 3D bubble */
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(135, 206, 235, 0.5) 40%, rgba(30, 144, 255, 0.3) 80%, rgba(255, 255, 255, 0.6));
+    box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-family: 'Fredoka One', cursive;
+    color: #2F3542;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    /* Bubble fall animation */
+    animation: falling linear forwards;
+    user-select: none;
+    transition: transform 0.1s;
+}
+
+.bubble:hover {
+    transform: scale(1.05);
+}
+
+.bubble:active {
+    transform: scale(0.95);
+}
+
+/* Bubble Pop Animation */
+.bubble.popped {
+    animation: pop 0.4s ease-out forwards !important;
+    pointer-events: none;
+}
+
+/* Floating Points text (+10) */
+.floating-points {
+    position: absolute;
+    font-size: 3rem;
+    font-family: 'Fredoka One', cursive;
+    color: #7CFC00;
+    text-shadow: 3px 3px 0 #006400, -1px -1px 0 #006400, 1px -1px 0 #006400, -1px 1px 0 #006400;
+    animation: floatUp 1.2s ease-out forwards;
+    pointer-events: none;
+    z-index: 50;
+    white-space: nowrap;
+}
+
+.floating-points.wrong {
+    color: #FF4500;
+    text-shadow: 3px 3px 0 #8B0000;
+}
+
+/* Animations */
+@keyframes falling {
+    0% {
+        top: -150px;
+    }
+
+    100% {
+        top: 110%;
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: scale(1.4);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(-50%, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Round Banner */
+#round-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fredoka One', cursive;
+    font-size: 6rem;
+    color: #FF1493;
+    text-shadow: 4px 4px 0 #FFF, -2px -2px 0 #FFF, 2px -2px 0 #FFF, -2px 2px 0 #FFF;
+    z-index: 100;
+    pointer-events: none;
+    text-align: center;
+}
+
+.banner-anim {
+    animation: bannerPop 2.5s ease-in-out forwards;
+}
+
+@keyframes bannerPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+
+    15% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+
+    85% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Game Over Screen */
+.bounce-anim {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-30px);
+    }
+
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+.winner-announcement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 215, 0, 0.2);
+    padding: 2rem 4rem;
+    border-radius: 30px;
+    border: 5px solid #FFD700;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.huge-avatar {
+    font-size: 6rem;
+    background: white;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    margin-top: 1rem;
+    animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.final-scores {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.final-box {
+    padding: 1.5rem 3rem;
+    border-radius: 20px;
+    border: 4px solid transparent;
+    text-align: center;
+}
+
+.final-box h3 {
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
+}
+
+.final-box p {
+    margin: 0;
+    font-size: 4rem;
+    font-family: 'Fredoka One', cursive;
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}

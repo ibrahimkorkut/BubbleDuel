@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Duel</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a playful, child-friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Screen 1: Player Name Input -->
+    <div id="screen-name-input" class="screen">
+        <h1 class="logo-title">Bubble Duel</h1>
+        <p class="subtitle">A fast-paced math game for two players!</p>
+        <div class="input-container">
+            <div class="player-input">
+                <label for="p1-name">Player 1</label>
+                <input type="text" id="p1-name" placeholder="Enter Name..." autocomplete="off">
+            </div>
+            <div class="player-input">
+                <label for="p2-name">Player 2</label>
+                <input type="text" id="p2-name" placeholder="Enter Name..." autocomplete="off">
+            </div>
+        </div>
+        <button id="btn-next-avatars" class="action-btn">Next ➔</button>
+    </div>
+
+    <!-- Screen 2: Avatar Selection -->
+    <div id="screen-avatar-selection" class="screen hidden">
+        <h1>Choose Your Avatar</h1>
+        <div class="avatar-selection-layout">
+            <!-- Player 1 Box -->
+            <div class="player-avatar-box p1-border">
+                <h2 id="p1-avatar-name">Player 1</h2>
+                <div class="avatar-options" id="p1-avatars">
+                    <button class="avatar-btn" data-avatar="🐶">🐶</button>
+                    <button class="avatar-btn" data-avatar="🐱">🐱</button>
+                    <button class="avatar-btn" data-avatar="🐼">🐼</button>
+                    <button class="avatar-btn" data-avatar="🐸">🐸</button>
+                </div>
+            </div>
+            <!-- Player 2 Box -->
+            <div class="player-avatar-box p2-border">
+                <h2 id="p2-avatar-name">Player 2</h2>
+                <div class="avatar-options" id="p2-avatars">
+                    <button class="avatar-btn" data-avatar="🐶">🐶</button>
+                    <button class="avatar-btn" data-avatar="🐱">🐱</button>
+                    <button class="avatar-btn" data-avatar="🐼">🐼</button>
+                    <button class="avatar-btn" data-avatar="🐸">🐸</button>
+                </div>
+            </div>
+        </div>
+        <button id="btn-start-game" class="action-btn" disabled>Start Game ▶</button>
+    </div>
+
+    <!-- Screen 3: Main Game -->
+    <div id="screen-game" class="screen hidden">
+        <div id="game-header">
+            <!-- Player 1 Info -->
+            <div id="p1-info" class="player-info p1-color">
+                <div class="avatar-display" id="p1-display-avatar"></div>
+                <div class="info-text">
+                    <div id="p1-display-name" class="name">Player 1</div>
+                    <div id="p1-score" class="score">0</div>
+                    <div id="p1-combo" class="combo-text"></div>
+                </div>
+            </div>
+
+            <!-- Center Math Question -->
+            <div class="center-hud">
+                <div id="round-indicator">Round 1 / 10</div>
+                <div id="math-question">Question</div>
+            </div>
+
+            <!-- Player 2 Info -->
+            <div id="p2-info" class="player-info p2-color">
+                <div class="info-text text-right">
+                    <div id="p2-display-name" class="name">Player 2</div>
+                    <div id="p2-score" class="score">0</div>
+                    <div id="p2-combo" class="combo-text text-right"></div>
+                </div>
+                <div class="avatar-display" id="p2-display-avatar"></div>
+            </div>
+        </div>
+
+        <!-- Game Play Area -->
+        <div id="game-area">
+            <!-- Left zone for Player 1's bubbles -->
+            <div id="p1-zone" class="game-zone"></div>
+            <!-- Right zone for Player 2's bubbles -->
+            <div id="p2-zone" class="game-zone"></div>
+            <!-- Banner for final round -->
+            <div id="round-banner" class="hidden"></div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Game Over -->
+    <div id="screen-game-over" class="screen hidden">
+        <h1 class="bounce-anim">Game Over!</h1>
+        <div class="winner-announcement">
+            <h2>Winner: <span id="winner-name"></span></h2>
+            <div id="winner-avatar" class="huge-avatar"></div>
+        </div>
+        <div class="final-scores">
+            <div class="final-box p1-border">
+                <h3 id="p1-final-name">Player 1</h3>
+                <p id="p1-final-score">0</p>
+            </div>
+            <div class="final-box p2-border">
+                <h3 id="p2-final-name">Player 2</h3>
+                <p id="p2-final-score">0</p>
+            </div>
+        </div>
+        <button id="btn-restart" class="action-btn">Play Again ↺</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
